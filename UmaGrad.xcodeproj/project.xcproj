@@ -12,9 +12,6 @@
   },
   "files": [
     { "kind": "folder", "path": "benchmarks", "target-membership": [ "UmaGrad" ] },
-    { "kind": "folder", "path": "tests", "target-membership": [ "UmaGrad" ] },
-    { "kind": "folder", "path": "src", "target-membership": [ "UmaGrad" ] },
-    { "kind": "folder", "path": "include", "target-membership": [ "UmaGrad" ] },
     {
       "kind": "group",
       "name": "Frameworks",
@@ -22,11 +19,29 @@
         { "path": "<SDK>/System/Library/Frameworks/Foundation.framework", "target-membership": [ "UmaGrad/frameworks" ] },
         { "path": "<SDK>/System/Library/Frameworks/Metal.framework", "target-membership": [ "UmaGrad/frameworks" ] },
       ],
-    }, {
+    },
+    { "kind": "folder", "path": "include", "target-membership": [ "UmaGrad" ] },
+    {
       "kind": "group",
       "name": "Products",
       "children": [
         { "path": "<PRODUCTS>/UmaGrad", "id": "B31CD2EB30BA5A3A005620E6", "type": "compiled.mach-o.executable", "index": false },
+      ],
+    },
+    { "kind": "folder", "path": "src", "target-membership": [ "UmaGrad" ] },
+    {
+      "kind": "folder",
+      "path": "tests",
+      "target-membership": [
+        "UmaGrad",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "UmaGrad",
+          "exclusions": [
+            "test_phase0_probe.cpp",
+          ],
+        },
       ],
     },
   ],
