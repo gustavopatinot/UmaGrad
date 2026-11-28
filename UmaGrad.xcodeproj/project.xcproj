@@ -11,8 +11,18 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "UmaGrad", "target-membership": [ "UmaGrad" ] },
+    { "kind": "folder", "path": "benchmarks", "target-membership": [ "UmaGrad" ] },
+    { "kind": "folder", "path": "tests", "target-membership": [ "UmaGrad" ] },
+    { "kind": "folder", "path": "src", "target-membership": [ "UmaGrad" ] },
+    { "kind": "folder", "path": "include", "target-membership": [ "UmaGrad" ] },
     {
+      "kind": "group",
+      "name": "Frameworks",
+      "children": [
+        { "path": "<SDK>/System/Library/Frameworks/Foundation.framework", "target-membership": [ "UmaGrad/frameworks" ] },
+        { "path": "<SDK>/System/Library/Frameworks/Metal.framework", "target-membership": [ "UmaGrad/frameworks" ] },
+      ],
+    }, {
       "kind": "group",
       "name": "Products",
       "children": [
@@ -40,7 +50,19 @@
         "CODE_SIGN_STYLE": "Automatic",
         "DEVELOPMENT_TEAM": "Y65QKG27DA",
         "ENABLE_HARDENED_RUNTIME": "YES",
+        "HEADER_SEARCH_PATHS": "$(SRCROOT)/include",
+        "OTHER_CPLUSPLUSFLAGS": [
+          "$(OTHER_CFLAGS)",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+        ],
         "PRODUCT_NAME": "$(TARGET_NAME)",
+        "WARNING_CFLAGS": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+        ],
       },
     },
   ],
